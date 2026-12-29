@@ -1,0 +1,24 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/plant-food-research-open/genepal/main/assets/schema_orthofinder.json",
+    "title": "plant-food-research-open/genepal pipeline - params.orthofinder_annotations schema",
+    "description": "Schema for the file provided with params.orthofinder_annotations",
+    "type": "array",
+    "items": {
+        "properties": {
+            "tag": {
+                "type": "string",
+                "pattern": "^\\w+$",
+                "errorMessage": "Annotation tags must be provided and can only contain alphanumeric characters including '_'"
+            },
+            "fasta": {
+                "type": "string",
+                "pattern": "^\\S+\\.(fa|fas|pep|faa|fasta)(\\.gz)?$",
+                "errorMessage": "Proteins FASTA file path cannot contain spaces and must have extension '.(fa|fas|pep|faa|fasta)' or '.(fa|fas|pep|faa|fasta).gz'. Orthofinder does not allow 'fna' extension"
+            }
+        },
+        "type": "object",
+        "uniqueEntries": ["tag", "fasta"],
+        "required": ["tag", "fasta"]
+    }
+}

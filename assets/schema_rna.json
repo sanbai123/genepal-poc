@@ -1,0 +1,47 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/plant-food-research-open/genepal/main/assets/schema_rna.json",
+    "title": "plant-food-research-open/genepal pipeline - params.rna_evidence schema",
+    "description": "Schema for the file provided with params.rna_evidence",
+    "type": "array",
+    "items": {
+        "properties": {
+            "sample": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "Sample name must be provided and cannot contain spaces",
+                "meta": ["id"]
+            },
+            "file_1": {
+                "type": "string",
+                "pattern": "^SRR\\w+$|^\\S+\\.(f(ast)?q\\.gz|bam)$",
+                "errorMessage": "SRA ID that begins with SRR or FASTQ file for reads 1 or BAM file containing mapped reads must be provided. Files cannot contain spaces and must have extension '.fq.gz', '.fastq.gz' or '.bam'"
+            },
+            "file_2": {
+                "errorMessage": "FASTQ file for reads 2 cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'",
+                "anyOf": [
+                    {
+                        "type": "string",
+                        "pattern": "^\\S+\\.f(ast)?q\\.gz$"
+                    },
+                    {
+                        "type": "string",
+                        "maxLength": 0
+                    }
+                ]
+            },
+            "target_assemblies": {
+                "type": "string",
+                "pattern": "^(\\w+;)*\\w+$",
+                "errorMessage": "One or more target assemblies must be specified by their tags from params.input sheet. Multiple tags should be separated by ';'",
+                "meta": ["target_assemblies"]
+            }
+        },
+        "type": "object",
+        "uniqueEntries": ["file_1", "file_2"],
+        "required": ["sample", "file_1", "target_assemblies"],
+        "dependentRequired": {
+            "file_2": ["file_1"]
+        }
+    }
+}
